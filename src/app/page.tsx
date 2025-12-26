@@ -193,31 +193,30 @@ export default function Home() {
         'Promotional opportunities for local token projects and NFT collections on the "Trending" feed, clearly labeled as "Didukung BISA".',
     },
   ];
-  
+
   const competitors = [
     {
       name: 'Tokocrypto',
-      advantages: ['Terregulasi Bappebti', 'Support IDR langsung'],
-      disadvantages: ['Tidak ada fitur sosial', 'UI rumit bagi pemula'],
-      bisaAdvantage: 'BISA Sosial, UX super-simple, NFT lokal.',
+      advantages: ['Regulated by Bappebti', 'Direct IDR Support'],
+      disadvantages: ['No Social Features', 'Complex UI for beginners'],
+      bisaAdvantage: 'BISA Sosial, ultra-simple UX, local NFTs.',
     },
     {
       name: 'Binance Indonesia',
-      advantages: ['500+ aset', 'Staking', 'Chart canggih'],
+      advantages: ['500+ assets', 'Staking', 'Advanced Charts'],
       disadvantages: [
-        'UI dalam Bahasa Inggris',
-        'Tidak ada integrasi e-wallet lokal',
+        'English Language UI',
+        'No local e-wallet integration',
       ],
-      bisaAdvantage: '100% Bahasa Indonesia, beli dengan GoPay/DANA 1-klik.',
+      bisaAdvantage: '100% Bahasa Indonesia, 1-click buy with GoPay/DANA.',
     },
     {
       name: 'Indodax',
-      advantages: ['Pertukaran pertama Indonesia', 'P2P IDR'],
-      disadvantages: ['Tidak ada wallet terintegrasi', 'Tidak support NFT'],
-      bisaAdvantage: 'Dompet + exchange + NFT dalam satu app!',
+      advantages: ['First Indonesian exchange', 'P2P IDR market'],
+      disadvantages: ['No integrated wallet', 'No NFT support'],
+      bisaAdvantage: 'Wallet + exchange + NFTs in one single app!',
     },
   ];
-
 
   return (
     <>
@@ -228,7 +227,11 @@ export default function Home() {
           id="home"
           className="container mx-auto flex flex-col items-center justify-center space-y-8 px-4 py-24 text-center md:py-32"
         >
-          <BotMessageSquare className="h-20 w-20 text-primary" />
+          <div className="relative">
+             <BotMessageSquare className="h-20 w-20 text-primary" />
+             <div className="absolute -inset-2 -z-10 rounded-full bg-primary/20 blur-2xl"></div>
+          </div>
+
           <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
             BISA Wallet
           </h1>
@@ -239,7 +242,7 @@ export default function Home() {
               "Aksesibel, Memberdayakan, Semua Bisa Web3"
             </span>
           </p>
-          <p className="max-w-3xl text-lg">
+          <p className="max-w-3xl text-lg text-foreground/80">
             BISA Wallet is a mobile-first Web3 wallet & trading platform built
             exclusively for Indonesian users. It merges portfolio management,
             token/NFT trading, and social engagement into one intuitive,
@@ -250,7 +253,7 @@ export default function Home() {
         {/* The Problem */}
         <section
           id="problem"
-          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
@@ -267,11 +270,13 @@ export default function Home() {
               {problemPoints.map((point) => (
                 <Card
                   key={point.title}
-                  className="flex flex-col items-center text-center bg-card"
+                  className="flex flex-col items-center text-center bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2"
                 >
                   <CardHeader className="items-center pb-4">
-                    {point.icon}
-                    <CardTitle className="font-headline text-xl pt-2">
+                    <div className="p-3 bg-primary/10 rounded-full">
+                        {point.icon}
+                    </div>
+                    <CardTitle className="font-headline text-xl pt-4">
                       {point.title}
                     </CardTitle>
                   </CardHeader>
@@ -291,7 +296,7 @@ export default function Home() {
           id="solution"
           className="w-full bg-background py-16 md:py-24 lg:py-32"
         >
-          <div className="container mx-auto space-y-12 px-4">
+          <div className="container mx-auto space-y-16 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
                 Our Solution: The Hyper-Local Super App for Web3
@@ -302,10 +307,12 @@ export default function Home() {
                 making Web3 accessible, relevant, and simple for everyone.
               </p>
             </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:grid-cols-4">
+            <div className="mx-auto grid max-w-5xl items-start gap-12 sm:grid-cols-2 md:grid-cols-4">
               {solutionPoints.map((point) => (
-                <div key={point.title} className="flex flex-col items-center gap-4 text-center">
-                  {point.icon}
+                <div key={point.title} className="group flex flex-col items-center gap-4 text-center">
+                  <div className="p-3 bg-primary/10 rounded-full ring-4 ring-primary/5 group-hover:ring-primary/20 transition-all duration-300">
+                    {point.icon}
+                  </div>
                   <div className="space-y-1">
                     <h3 className="font-headline text-xl font-bold">{point.title}</h3>
                     <p className="text-muted-foreground">{point.description}</p>
@@ -319,7 +326,7 @@ export default function Home() {
         {/* Market Opportunity */}
         <section
           id="market"
-          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
@@ -336,7 +343,7 @@ export default function Home() {
               {marketStats.map((stat) => (
                 <Card
                   key={stat.label}
-                  className="flex flex-col items-center justify-center p-6 text-center bg-card"
+                  className="flex flex-col items-center justify-center p-6 text-center bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2 hover:border-primary/30"
                 >
                   <div className="text-5xl font-bold text-primary">
                     {stat.value}
@@ -371,10 +378,12 @@ export default function Home() {
               {targetUsers.map((user) => (
                 <Card
                   key={user.title}
-                  className="flex flex-col items-center text-center transition-all hover:shadow-lg hover:-translate-y-1 bg-card"
+                  className="flex flex-col items-center text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 bg-card/80 backdrop-blur-sm border-border/50 shadow-lg"
                 >
                   <CardHeader className="items-center pb-4">
-                    {user.icon}
+                    <div className="p-3 bg-primary/10 rounded-full">
+                        {user.icon}
+                    </div>
                     <CardTitle className="font-headline text-xl pt-2">
                       {user.title}
                     </CardTitle>
@@ -387,11 +396,11 @@ export default function Home() {
             </div>
           </div>
         </section>
-        
+
         {/* Business Model */}
         <section
           id="business-model"
-          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
@@ -403,18 +412,34 @@ export default function Home() {
               </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {revenueStreams.map((stream) => (
+              {revenueStreams.slice(0,3).map((stream) => (
                 <Card
                   key={stream.title}
-                  className="flex flex-col overflow-hidden bg-card"
+                  className="flex flex-col overflow-hidden bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2"
                 >
-                  <CardHeader className="flex-row items-start gap-4 space-y-0 pb-4">
-                    {stream.icon}
-                    <div className="space-y-1">
-                      <CardTitle className="font-headline text-xl">
-                        {stream.title}
-                      </CardTitle>
-                    </div>
+                  <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
+                    <div className="p-2 bg-primary/10 rounded-full">{stream.icon}</div>
+                    <CardTitle className="font-headline text-xl">
+                      {stream.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-muted-foreground">
+                      {stream.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+               {revenueStreams.slice(3).map((stream) => (
+                <Card
+                  key={stream.title}
+                  className="flex flex-col overflow-hidden bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2 sm:col-span-1 lg:col-span-1"
+                >
+                   <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
+                    <div className="p-2 bg-primary/10 rounded-full">{stream.icon}</div>
+                    <CardTitle className="font-headline text-xl">
+                      {stream.title}
+                    </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-1">
                     <p className="text-muted-foreground">
@@ -443,7 +468,7 @@ export default function Home() {
             </div>
             <div className="grid gap-8 lg:grid-cols-3">
               {competitors.map((competitor) => (
-                <Card key={competitor.name} className="flex flex-col bg-card">
+                <Card key={competitor.name} className="flex flex-col bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
                   <CardHeader>
                     <CardTitle className="font-headline text-2xl">
                       {competitor.name}
@@ -455,7 +480,7 @@ export default function Home() {
                       <ul className="space-y-2">
                         {competitor.advantages.map((adv) => (
                           <li key={adv} className="flex items-start gap-2">
-                            <Check className="h-5 w-5 text-green-500 mt-1" />
+                            <Check className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
                             <span className="text-muted-foreground">{adv}</span>
                           </li>
                         ))}
@@ -466,22 +491,24 @@ export default function Home() {
                       <ul className="space-y-2">
                         {competitor.disadvantages.map((dis) => (
                           <li key={dis} className="flex items-start gap-2">
-                            <X className="h-5 w-5 text-red-500 mt-1" />
+                            <X className="h-5 w-5 text-red-500 mt-1 flex-shrink-0" />
                             <span className="text-muted-foreground">{dis}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
-                    <div>
-                      <h4 className="mb-2 font-semibold">BISA's Advantage</h4>
-                      <div className="flex items-start gap-2">
-                        <Wallet className="h-5 w-5 text-primary mt-1" />
-                        <p className="font-bold text-primary">
-                          {competitor.bisaAdvantage}
-                        </p>
-                      </div>
-                    </div>
                   </CardContent>
+                   <CardFooter className="bg-primary/5 mt-auto p-4">
+                      <div className="flex items-start gap-3">
+                        <Wallet className="h-5 w-5 text-primary mt-1 flex-shrink-0" />
+                        <div>
+                           <h4 className="mb-1 font-semibold text-primary/90">BISA's Advantage</h4>
+                           <p className="font-semibold text-primary">
+                             {competitor.bisaAdvantage}
+                           </p>
+                        </div>
+                      </div>
+                    </CardFooter>
                 </Card>
               ))}
             </div>
@@ -491,7 +518,7 @@ export default function Home() {
         {/* Contact / The Ask */}
         <section
           id="contact"
-          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto flex flex-col items-center justify-center gap-6 px-4 text-center">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -500,7 +527,7 @@ export default function Home() {
             <p className="max-w-2xl text-lg text-muted-foreground">
               We are seeking seed funding to scale our team, accelerate user acquisition, and solidify our position as the leading Web3 platform in Indonesia. Let's build the future together.
             </p>
-            <Button size="lg" asChild>
+            <Button size="lg" asChild className="shadow-lg hover:shadow-primary/40 transition-shadow">
               <a href="mailto:invest@bisawallet.com">Contact Us to Invest</a>
             </Button>
           </div>
