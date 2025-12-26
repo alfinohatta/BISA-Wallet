@@ -9,12 +9,24 @@ import {
   HeartHandshake,
   User,
   Palette,
+  BarChart,
+  Layers,
+  FileText,
+  TrendingUp,
 } from 'lucide-react';
 
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardFooter,
+} from '@/components/ui/card';
+import { Check } from 'lucide-react';
 
 export default function Home() {
   const targetUsers = [
@@ -33,7 +45,8 @@ export default function Home() {
     {
       icon: <HeartHandshake className="h-8 w-8 text-primary" />,
       title: 'Remittance Recipients',
-      description: 'Families receiving cryptocurrency from overseas workers (TKI/TKW).',
+      description:
+        'Families receiving cryptocurrency from overseas workers (TKI/TKW).',
     },
     {
       icon: <Palette className="h-8 w-8 text-primary" />,
@@ -82,6 +95,75 @@ export default function Home() {
     },
   ];
 
+  const analyticsFeatures = [
+    {
+      icon: <TrendingUp className="h-8 w-8 text-primary" />,
+      title: 'Local Token Performance',
+      description:
+        'View price charts (1h-1yr) in Rupiah and track the "Indo Buzz Index" which measures social volume and on-chain activity for Indonesian tokens.',
+    },
+    {
+      icon: <BarChart className="h-8 w-8 text-primary" />,
+      title: 'Portfolio Analytics (IDR)',
+      description:
+        'See your total asset value and ROI calculated in Indonesian Rupiah. Export OJK-compliant CSV reports for easy tax filing.',
+    },
+    {
+      icon: <Layers className="h-8 w-8 text-primary" />,
+      title: 'NFT Analytics',
+      description:
+        'Analyze local NFT collections with floor prices in IDR and check rarity rankings for curated collections like Digital Batik.',
+    },
+  ];
+
+  const pricingTiers = [
+    {
+      name: 'Gratis',
+      price: 'Rp 0',
+      period: '',
+      description: 'For anyone starting their Web3 journey in Indonesia.',
+      features: [
+        'Basic portfolio dashboard',
+        'Standard swap & NFT purchases',
+        'Access to social feed & notifications',
+        '5 price alerts',
+      ],
+      buttonText: 'Get Started',
+      variant: 'secondary' as const,
+    },
+    {
+      name: 'BISA Pro',
+      price: 'Rp 99.000',
+      period: '/bulan',
+      description: 'For active traders and investors who need advanced tools.',
+      features: [
+        'Advanced analytics with detailed ROI',
+        'Export OJK-compliant tax reports (CSV)',
+        'Unlimited price alerts',
+        'Real-time NFT floor price tracking',
+        'Zero swap fees',
+        '24/7 priority support (Bahasa Indonesia)',
+      ],
+      buttonText: 'Go Pro',
+      variant: 'default' as const,
+    },
+    {
+      name: 'Usaha',
+      price: 'Rp 1.5Jt',
+      period: '/bulan',
+      description:
+        'For micro-entrepreneurs (UMKM) integrating crypto into their business.',
+      features: [
+        'All BISA Pro features',
+        'Crypto payment gateway for online stores',
+        'Sales analytics dashboard',
+        'Dedicated account manager',
+      ],
+      buttonText: 'Contact Sales',
+      variant: 'secondary' as const,
+    },
+  ];
+
   return (
     <>
       <Header />
@@ -115,7 +197,7 @@ export default function Home() {
         {/* Target Users Section */}
         <section
           id="users"
-          className="w-full bg-background py-16 md:py-24 lg:py-32"
+          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
@@ -132,7 +214,7 @@ export default function Home() {
               {targetUsers.map((user) => (
                 <Card
                   key={user.title}
-                  className="flex flex-col items-center text-center transition-all hover:shadow-lg hover:-translate-y-1"
+                  className="flex flex-col items-center text-center transition-all hover:shadow-lg hover:-translate-y-1 bg-card"
                 >
                   <CardHeader className="items-center pb-4">
                     {user.icon}
@@ -152,7 +234,7 @@ export default function Home() {
         {/* About Section */}
         <section
           id="about"
-          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+          className="w-full bg-background py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto px-4">
             <div className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2">
@@ -161,9 +243,10 @@ export default function Home() {
                   From Social Post to Asset in Seconds
                 </h2>
                 <p className="text-lg text-muted-foreground">
-                  See what your friends are trading and act on it instantly.
-                  BISA Wallet integrates social discovery with powerful,
-                  one-click trading. Here’s how easy it is.
+                  See what your friends are trading on the "BISA Sosial" feed
+                  and act on it instantly. BISA Wallet integrates social
+                  discovery with powerful, one-click trading. Here’s how easy
+                  it is.
                 </p>
               </div>
               <div className="flex flex-col gap-6 rounded-lg bg-card p-6 text-card-foreground shadow-md">
@@ -210,7 +293,10 @@ export default function Home() {
         </section>
 
         {/* Services Section */}
-        <section id="services" className="w-full py-16 md:py-24 lg:py-32">
+        <section
+          id="services"
+          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+        >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -225,7 +311,7 @@ export default function Home() {
               {services.map((service) => (
                 <Card
                   key={service.title}
-                  className="flex flex-col overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1"
+                  className="flex flex-col overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1 bg-card"
                 >
                   <CardHeader className="flex-row items-start gap-4 space-y-0 pb-4">
                     {service.icon}
@@ -240,6 +326,106 @@ export default function Home() {
                       {service.description}
                     </p>
                   </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Analytics Section */}
+        <section
+          id="analytics"
+          className="w-full bg-background py-16 md:py-24 lg:py-32"
+        >
+          <div className="container mx-auto space-y-12 px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Data-Driven Decisions, Localized for You
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                BISA provides Indonesia-focused analytics to help you make
+                smarter investment decisions, all priced in Rupiah.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-1 lg:grid-cols-3">
+              {analyticsFeatures.map((feature) => (
+                <Card
+                  key={feature.title}
+                  className="flex flex-col text-center transition-all hover:shadow-lg hover:-translate-y-1"
+                >
+                  <CardHeader className="items-center pb-4">
+                    {feature.icon}
+                    <CardTitle className="font-headline text-xl pt-2">
+                      {feature.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-muted-foreground">
+                      {feature.description}
+                    </p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing Section */}
+        <section
+          id="pricing"
+          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+        >
+          <div className="container mx-auto space-y-12 px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Pricing that Makes Sense
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Choose the plan that fits your needs. All prices in Indonesian
+                Rupiah.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
+              {pricingTiers.map((tier) => (
+                <Card
+                  key={tier.name}
+                  className={`flex flex-col ${tier.name === 'BISA Pro' ? 'border-primary shadow-2xl' : ''} bg-card`}
+                >
+                  <CardHeader className="pb-4">
+                    <CardTitle className="font-headline text-2xl">
+                      {tier.name}
+                    </CardTitle>
+                    <CardDescription>{tier.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex-1 space-y-6">
+                    <div className="flex items-baseline">
+                      <span className="text-4xl font-bold">{tier.price}</span>
+                      {tier.period && (
+                        <span className="ml-1 text-muted-foreground">
+                          {tier.period}
+                        </span>
+                      )}
+                    </div>
+                    <ul className="space-y-3">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-center gap-3">
+                          <Check className="h-5 w-5 text-primary" />
+                          <span className="text-muted-foreground">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                  <CardFooter>
+                    <Button
+                      size="lg"
+                      variant={tier.variant}
+                      className="w-full"
+                    >
+                      {tier.buttonText}
+                    </Button>
+                  </CardFooter>
                 </Card>
               ))}
             </div>

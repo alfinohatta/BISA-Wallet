@@ -12,6 +12,8 @@ const navItems = [
   { href: '#users', label: 'Users' },
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
+  { href: '#analytics', label: 'Analytics' },
+  { href: '#pricing', label: 'Pricing' },
 ];
 
 export default function Header() {
