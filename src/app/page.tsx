@@ -424,7 +424,7 @@ export default function Home() {
               {problemPoints.map((point) => (
                 <Card
                   key={point.title}
-                  className="card-3d flex flex-col items-center text-center p-2"
+                  className="card-3d flex flex-col items-center text-center p-6"
                 >
                   <CardHeader className="items-center pb-4">
                     <div className="icon-glow p-4 bg-primary/10 rounded-full">
@@ -434,7 +434,7 @@ export default function Home() {
                       {point.title}
                     </CardTitle>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="flex-grow">
                     <p className="text-muted-foreground text-base">
                       {point.description}
                     </p>
@@ -594,7 +594,7 @@ export default function Home() {
               {targetUsers.map((user) => (
                 <Card
                   key={user.title}
-                  className="card-3d flex flex-col items-center text-center"
+                  className="card-3d flex flex-col items-center text-center p-6"
                 >
                   <CardHeader className="items-center pb-4">
                     <div className="icon-glow p-4 bg-primary/10 rounded-full">
@@ -628,7 +628,7 @@ export default function Home() {
             </div>
             <div className="mt-20 grid max-w-7xl mx-auto gap-8 sm:grid-cols-2">
               {analyticsFeatures.map((feature) => (
-                <Card key={feature.title} className="card-3d flex flex-col p-2">
+                <Card key={feature.title} className="card-3d flex flex-col p-6">
                   <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
                     <div className="icon-glow p-3 bg-primary/10 rounded-full">{feature.icon}</div>
                     <CardTitle className="font-headline text-2xl">
@@ -692,7 +692,7 @@ export default function Home() {
               {revenueStreams.slice(0, 3).map((stream) => (
                 <Card
                   key={stream.title}
-                  className="card-3d flex flex-col overflow-hidden p-2"
+                  className="card-3d flex flex-col overflow-hidden p-6"
                 >
                   <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
                     <div className="icon-glow p-3 bg-primary/10 rounded-full">{stream.icon}</div>
@@ -794,8 +794,8 @@ export default function Home() {
             </div>
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {weaknesses.map((item) => (
-                 <Card key={item.title} className="card-3d flex flex-col items-start text-left border-amber-500/20">
-                  <CardHeader className="w-full">
+                 <Card key={item.title} className="card-3d flex flex-col items-start text-left border-amber-500/20 p-6">
+                  <CardHeader className="w-full p-0">
                     <div className="flex items-center gap-4">
                        <div className="icon-glow p-3 bg-amber-500/10 rounded-full before:bg-amber-500/20">
                         {item.icon}
@@ -803,7 +803,7 @@ export default function Home() {
                       <CardTitle className="font-headline text-2xl text-amber-500">{item.title}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent className="flex-1">
+                  <CardContent className="flex-1 p-0 mt-6">
                     <p className="text-muted-foreground font-semibold">Challenge:</p>
                     <p className="text-muted-foreground mb-4 text-base">{item.description}</p>
                      <p className="text-foreground font-semibold">Solution:</p>
@@ -837,9 +837,9 @@ export default function Home() {
               {legalAndRegulatory.map((item) => (
                 <Card
                   key={item.title}
-                  className="card-3d flex flex-col items-start text-left p-2"
+                  className="card-3d flex flex-col items-start text-left p-6"
                 >
-                  <CardHeader>
+                  <CardHeader className="p-0">
                     <div className="flex items-center gap-4">
                        <div className="icon-glow p-3 bg-primary/10 rounded-full">
                         {item.icon}
@@ -847,7 +847,7 @@ export default function Home() {
                       <CardTitle className="font-headline text-2xl">{item.title}</CardTitle>
                     </div>
                   </CardHeader>
-                  <CardContent className="flex-1">
+                  <CardContent className="flex-1 p-0 mt-6">
                     <p className="text-muted-foreground font-semibold">Requirement:</p>
                     <p className="text-muted-foreground mb-4 text-base">{item.description}</p>
                     <p className="text-foreground font-semibold">Our Solution:</p>
