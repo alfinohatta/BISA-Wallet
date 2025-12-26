@@ -57,6 +57,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
+import Testimonials from '@/components/testimonials';
 
 export default function Home() {
   const problemPoints = [
@@ -857,6 +858,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Testimonials />
         
         <Partners />
 

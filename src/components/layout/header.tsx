@@ -18,6 +18,7 @@ const navItems = [
   { href: '#competitors', label: 'Competition' },
   { href: '#weaknesses', label: 'Risks' },
   { href: '#legal', label: 'Legal' },
+  { href: '#testimonials', label: 'Testimonials' },
   { href: '#partners', label: 'Partners' },
   { href: '#contact', label: 'Contact' },
 ];
