@@ -253,37 +253,37 @@ export default function Home() {
         'Token baru ditinjau oleh Tim Kepatuhan BISA sebelum didaftarkan. Token penipuan (rug-pull) langsung dihapus.',
     },
   ];
-  
+
   const weaknesses = [
     {
       icon: <ThumbsDown className="h-8 w-8 text-destructive" />,
       title: 'Konektivitas Internet',
-      description: 'Mode Offline memungkinkan pengguna melihat portofolio bahkan dengan koneksi yang tidak stabil, sebuah masalah umum di beberapa wilayah.',
+      description: '30% of users in Indonesia face unstable internet. Our Offline Mode allows viewing portfolios even without a stable connection, a common issue in many regions.',
     },
     {
       icon: <Clock className="h-8 w-8 text-destructive" />,
       title: 'KYC Lambat',
-      description: 'Kami sedang mengintegrasikan e-KTP untuk verifikasi instan, mengatasi penundaan verifikasi NIK saat ini.',
+      description: 'NIK verification can take 24-48 hours. We are integrating e-KTP for instant verification to address these delays.',
     },
     {
       icon: <Link className="h-8 w-8 text-destructive" />,
       title: 'Dukungan Chain Terbatas',
-      description: 'Dukungan untuk Indodax Chain sedang dalam pengembangan aktif untuk memperluas opsi aset Anda.',
+      description: 'Currently, we only support BNB Chain, Polygon, and Ethereum. Support for Indodax Chain is in active development to expand your asset options.',
     },
     {
       icon: <MessageCircleWarning className="h-8 w-8 text-destructive" />,
       title: 'Spam di Feed Sosial',
-      description: 'Filter "Hanya Teman" dan algoritme anti-spam berbasis AI sedang diterapkan untuk membersihkan feed Anda.',
+      description: 'Memecoin promotions can flood the feed. A "Friends Only" filter and AI-based anti-spam algorithms are being implemented to clean up your feed.',
     },
     {
       icon: <Moon className="h-8 w-8 text-destructive" />,
       title: 'Permintaan Mode Halal',
-      description: '"Mode Halal" sedang dikembangkan untuk menyaring token yang sesuai dengan Syariah, menghormati kebutuhan pengguna Muslim.',
+      description: 'In response to user demand, a "Halal Mode" is being developed to filter for Sharia-compliant tokens, respecting the needs of Muslim users.',
     },
     {
       icon: <Laptop className="h-8 w-8 text-destructive" />,
       title: 'Tidak Ada Versi Desktop',
-      description: 'Sebuah aplikasi web untuk trader profesional direncanakan untuk Q4-2025 untuk menyediakan pengalaman desktop.',
+      description: 'A web application for professional traders is planned for Q4-2025 to provide a comprehensive desktop experience.',
     },
   ];
 
@@ -622,9 +622,12 @@ export default function Home() {
             </div>
           </div>
         </section>
-        
+
         {/* Weaknesses Section */}
-        <section id="weaknesses" className="w-full bg-secondary py-16 md:py-24 lg:py-32">
+        <section
+          id="weaknesses"
+          className="w-full bg-secondary py-16 md:py-24 lg:py-32"
+        >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -636,20 +639,26 @@ export default function Home() {
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {weaknesses.map((weakness) => (
-                <Card key={weakness.title} className="flex flex-col bg-card text-center transition-all hover:shadow-lg hover:-translate-y-1">
+                <Card
+                  key={weakness.title}
+                  className="flex flex-col bg-card text-center transition-all hover:shadow-lg hover:-translate-y-1"
+                >
                   <CardHeader className="items-center pb-4">
                     {weakness.icon}
-                    <CardTitle className="font-headline text-xl pt-2">{weakness.title}</CardTitle>
+                    <CardTitle className="font-headline text-xl pt-2">
+                      {weakness.title}
+                    </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-1">
-                    <p className="text-muted-foreground">{weakness.description}</p>
+                    <p className="text-muted-foreground">
+                      {weakness.description}
+                    </p>
                   </CardContent>
                 </Card>
               ))}
             </div>
           </div>
         </section>
-
 
         {/* Legal & Regulatory Section */}
         <section
