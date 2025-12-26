@@ -15,6 +15,7 @@ const navItems = [
   { href: '#analytics', label: 'Analytics' },
   { href: '#pricing', label: 'Pricing' },
   { href: '#competitors', label: 'Competitors' },
+  { href: '#weaknesses', label: 'Weaknesses' },
   { href: '#legal', label: 'Legal' },
 ];
 

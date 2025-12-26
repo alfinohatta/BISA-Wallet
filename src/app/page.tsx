@@ -20,6 +20,13 @@ import {
   Network,
   ListFilter,
   BadgeCheck,
+  Smartphone,
+  ThumbsDown,
+  Clock,
+  Link,
+  MessageCircleWarning,
+  Moon,
+  Laptop,
 } from 'lucide-react';
 
 import Header from '@/components/layout/header';
@@ -62,6 +69,12 @@ export default function Home() {
       description:
         'NFT creators promoting Indonesian culture through digital art like Batik or Wayang.',
     },
+    {
+      icon: <Smartphone className="h-8 w-8 text-primary" />,
+      title: 'New Crypto Users',
+      description:
+        'First-time investors seeking simplicity, a user-friendly interface, and guidance in their native language.',
+    },
   ];
 
   const services = [
@@ -69,37 +82,37 @@ export default function Home() {
       icon: <Wallet className="h-8 w-8 text-primary" />,
       title: 'Unified Portfolio in Rupiah',
       description:
-        'Sync assets from Ethereum, BNB Chain, Polygon, and Indodax Chain. See your total portfolio value in Indonesian Rupiah (IDR).',
+        'Sync assets from Ethereum, BNB Chain, Polygon, and Indodax Chain. See your total portfolio value in Indonesian Rupiah (IDR) for a clear, localized financial overview.',
     },
     {
       icon: <ArrowRightLeft className="h-8 w-8 text-primary" />,
       title: 'BISA Sosial Feed',
       description:
-        'Discover trending local tokens and NFTs. Follow friends and influencers to see their trades and insights in real-time.',
+        'Discover trending local tokens and NFTs. Follow friends and influencers to see their trades and insights in real-time. Act on social trends instantly.',
     },
     {
       icon: <ShieldCheck className="h-8 w-8 text-primary" />,
       title: 'Fortified Security',
       description:
-        'Login with biometrics (fingerprint/Face ID). Your private keys are stored securely on your device and never leave it.',
+        'Login with biometrics (fingerprint/Face ID). Your private keys are stored securely on-device and are never exposed, giving you full control and peace of mind.',
     },
     {
       icon: <Users className="h-8 w-8 text-primary" />,
       title: 'Built for Indonesia',
       description:
-        'A complete Bahasa Indonesia interface, KYC Lite with NIK & selfie, and direct integration with GoPay, OVO, and DANA.',
+        'A complete Bahasa Indonesia interface, KYC Lite with NIK & selfie, and direct integration with GoPay, OVO, and DANA for seamless fiat on-ramps.',
     },
     {
       icon: <LineChart className="h-8 w-8 text-primary" />,
       title: 'Localized Market Analytics',
       description:
-        'Track the "Indo Buzz Index" for social trends and get sentiment analysis in Bahasa Indonesia to make informed decisions.',
+        'Track the "Indo Buzz Index" for social trends and get sentiment analysis in Bahasa Indonesia to make informed decisions without language barriers.',
     },
     {
       icon: <BookUser className="h-8 w-8 text-primary" />,
       title: 'Simplified Regulation & Tax',
       description:
-        'Generate OJK-compliant tax reports with one click. Use the optional "Halal Mode" to filter for Sharia-compliant tokens.',
+        'Generate OJK-compliant tax reports with one click. Use the optional "Halal Mode" to filter for Sharia-compliant tokens, respecting cultural and religious values.',
     },
   ];
 
@@ -108,19 +121,25 @@ export default function Home() {
       icon: <TrendingUp className="h-8 w-8 text-primary" />,
       title: 'Local Token Performance',
       description:
-        'View price charts (1h-1yr) in Rupiah and track the "Indo Buzz Index" which measures social volume and on-chain activity for Indonesian tokens.',
+        'View price charts (1h-1yr) in Rupiah and track the "Indo Buzz Index," which measures social volume and on-chain activity for Indonesian tokens.',
     },
     {
       icon: <BarChart className="h-8 w-8 text-primary" />,
       title: 'Portfolio Analytics (IDR)',
       description:
-        'See your total asset value and ROI calculated in Indonesian Rupiah. Export OJK-compliant CSV reports for easy tax filing.',
+        'See your total asset value and ROI calculated in Indonesian Rupiah. Export OJK-compliant CSV reports for easy tax filing, simplifying your financial management.',
     },
     {
       icon: <Layers className="h-8 w-8 text-primary" />,
       title: 'NFT Analytics',
       description:
-        'Analyze local NFT collections with floor prices in IDR and check rarity rankings for curated collections like Digital Batik.',
+        'Analyze local NFT collections with floor prices in IDR and check rarity rankings for curated collections like Digital Batik, giving you an edge in the NFT market.',
+    },
+    {
+      icon: <FileText className="h-8 w-8 text-primary" />,
+      title: 'Social Sentiment Analysis',
+      description:
+        'Leverage our AI to understand market sentiment from social media posts in Bahasa Indonesia, providing you with a qualitative edge for your trading strategy.',
     },
   ];
 
@@ -175,40 +194,24 @@ export default function Home() {
   const competitors = [
     {
       name: 'Tokocrypto',
-      advantages: [
-        'Terregulasi Bappebti',
-        'Support IDR langsung'
-      ],
-      disadvantages: [
-        'Tidak ada fitur sosial',
-        'UI rumit bagi pemula'
-      ],
-      bisaAdvantage: 'BISA Sosial, UX super-simple, NFT lokal.'
+      advantages: ['Terregulasi Bappebti', 'Support IDR langsung'],
+      disadvantages: ['Tidak ada fitur sosial', 'UI rumit bagi pemula'],
+      bisaAdvantage: 'BISA Sosial, UX super-simple, NFT lokal.',
     },
     {
       name: 'Binance Indonesia',
-      advantages: [
-        '500+ aset',
-        'Staking',
-        'Chart canggih'
-      ],
+      advantages: ['500+ aset', 'Staking', 'Chart canggih'],
       disadvantages: [
         'UI dalam Bahasa Inggris',
-        'Tidak ada integrasi e-wallet lokal'
+        'Tidak ada integrasi e-wallet lokal',
       ],
-      bisaAdvantage: '100% Bahasa Indonesia, beli dengan GoPay/DANA 1-klik.'
+      bisaAdvantage: '100% Bahasa Indonesia, beli dengan GoPay/DANA 1-klik.',
     },
     {
       name: 'Indodax',
-      advantages: [
-        'Pertukaran pertama Indonesia',
-        'P2P IDR'
-      ],
-      disadvantages: [
-        'Tidak ada wallet terintegrasi',
-        'Tidak support NFT'
-      ],
-      bisaAdvantage: 'Dompet + exchange + NFT dalam satu app!'
+      advantages: ['Pertukaran pertama Indonesia', 'P2P IDR'],
+      disadvantages: ['Tidak ada wallet terintegrasi', 'Tidak support NFT'],
+      bisaAdvantage: 'Dompet + exchange + NFT dalam satu app!',
     },
   ];
 
@@ -216,32 +219,71 @@ export default function Home() {
     {
       icon: <Landmark className="h-8 w-8 text-primary" />,
       title: 'Lisensi Bappebti',
-      description: 'Mengajukan lisensi Crypto Asset Service Provider (CASP) dan hanya mendaftarkan token yang terdaftar di Bappebti.',
+      description:
+        'Mengajukan lisensi Crypto Asset Service Provider (CASP) dan hanya mendaftarkan token yang terdaftar di Bappebti.',
     },
     {
       icon: <FileText className="h-8 w-8 text-primary" />,
       title: 'Pelaporan OJK',
-      description: 'BISA Pro secara otomatis menghasilkan laporan pajak (Form 1770) yang sesuai dengan peraturan OJK.',
+      description:
+        'BISA Pro secara otomatis menghasilkan laporan pajak (Form 1770) yang sesuai dengan peraturan OJK.',
     },
     {
       icon: <BadgeCheck className="h-8 w-8 text-primary" />,
       title: 'Sharia Compliance',
-      description: 'Mode Halal opsional hanya menampilkan token "halal" yang diverifikasi oleh Dewan Syariah BISA.',
+      description:
+        'Mode Halal opsional hanya menampilkan token "halal" yang diverifikasi oleh Dewan Syariah BISA.',
     },
     {
       icon: <Shield className="h-8 w-8 text-primary" />,
       title: 'AML/CFT',
-      description: 'KYC untuk on-ramp fiat; pemantauan transaksi mencurigakan melalui Sumsub.',
+      description:
+        'KYC untuk on-ramp fiat; pemantauan transaksi mencurigakan melalui Sumsub.',
     },
     {
       icon: <Network className="h-8 w-8 text-primary" />,
       title: 'Data Residency',
-      description: 'Semua data pengguna disimpan di AWS Jakarta Region, memenuhi undang-undang data lokal.',
+      description:
+        'Semua data pengguna disimpan di AWS Jakarta Region, memenuhi undang-undang data lokal.',
     },
     {
       icon: <ListFilter className="h-8 w-8 text-primary" />,
       title: 'Token Listings',
-      description: 'Token baru ditinjau oleh Tim Kepatuhan BISA sebelum didaftarkan. Token penipuan (rug-pull) langsung dihapus.',
+      description:
+        'Token baru ditinjau oleh Tim Kepatuhan BISA sebelum didaftarkan. Token penipuan (rug-pull) langsung dihapus.',
+    },
+  ];
+  
+  const weaknesses = [
+    {
+      icon: <ThumbsDown className="h-8 w-8 text-destructive" />,
+      title: 'Konektivitas Internet',
+      description: 'Mode Offline memungkinkan pengguna melihat portofolio bahkan dengan koneksi yang tidak stabil, sebuah masalah umum di beberapa wilayah.',
+    },
+    {
+      icon: <Clock className="h-8 w-8 text-destructive" />,
+      title: 'KYC Lambat',
+      description: 'Kami sedang mengintegrasikan e-KTP untuk verifikasi instan, mengatasi penundaan verifikasi NIK saat ini.',
+    },
+    {
+      icon: <Link className="h-8 w-8 text-destructive" />,
+      title: 'Dukungan Chain Terbatas',
+      description: 'Dukungan untuk Indodax Chain sedang dalam pengembangan aktif untuk memperluas opsi aset Anda.',
+    },
+    {
+      icon: <MessageCircleWarning className="h-8 w-8 text-destructive" />,
+      title: 'Spam di Feed Sosial',
+      description: 'Filter "Hanya Teman" dan algoritme anti-spam berbasis AI sedang diterapkan untuk membersihkan feed Anda.',
+    },
+    {
+      icon: <Moon className="h-8 w-8 text-destructive" />,
+      title: 'Permintaan Mode Halal',
+      description: '"Mode Halal" sedang dikembangkan untuk menyaring token yang sesuai dengan Syariah, menghormati kebutuhan pengguna Muslim.',
+    },
+    {
+      icon: <Laptop className="h-8 w-8 text-destructive" />,
+      title: 'Tidak Ada Versi Desktop',
+      description: 'Sebuah aplikasi web untuk trader profesional direncanakan untuk Q4-2025 untuk menyediakan pengalaman desktop.',
     },
   ];
 
@@ -260,9 +302,10 @@ export default function Home() {
               Semua Bisa <span className="text-primary">Web3</span>
             </h1>
             <p className="mx-auto max-w-[700px] text-lg text-muted-foreground md:text-xl">
-              BISA Wallet adalah dompet Web3 mobile-first yang dibuat untuk Indonesia.
-              Kami memecahkan hambatan lokal seperti kompleksitas bahasa, integrasi pembayaran,
-              dan ketidakpastian regulasi untuk membuat kripto dapat diakses oleh semua orang.
+              BISA Wallet adalah dompet Web3 mobile-first yang dibuat untuk
+              Indonesia. Kami memecahkan hambatan lokal seperti kompleksitas
+              bahasa, integrasi pembayaran, dan ketidakpastian regulasi untuk
+              membuat kripto dapat diakses oleh semua orang.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Button size="lg" asChild>
@@ -286,11 +329,12 @@ export default function Home() {
                 Dibangun untuk Setiap Orang Indonesia
               </h2>
               <p className="text-lg text-muted-foreground">
-                Dari penggemar kripto muda hingga pemilik bisnis lokal, BISA Wallet memberdayakan
-                semua orang Indonesia untuk berpartisipasi dalam ekonomi digital.
+                Dari penggemar kripto muda hingga pemilik bisnis lokal, BISA
+                Wallet memberdayakan semua orang Indonesia untuk berpartisipasi
+                dalam ekonomi digital.
               </p>
             </div>
-            <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
               {targetUsers.map((user) => (
                 <Card
                   key={user.title}
@@ -323,9 +367,10 @@ export default function Home() {
                   Dari Postingan Sosial menjadi Aset dalam Sekejap
                 </h2>
                 <p className="text-lg text-muted-foreground">
-                  Lihat apa yang diperdagangkan teman Anda di feed "BISA Sosial" dan
-                  bertindaklah secara instan. BISA Wallet mengintegrasikan penemuan sosial
-                  dengan perdagangan satu klik yang kuat. Begini cara kerjanya.
+                  Lihat apa yang diperdagangkan teman Anda di feed "BISA Sosial"
+                  dan bertindaklah secara instan. BISA Wallet mengintegrasikan
+                  penemuan sosial dengan perdagangan satu klik yang kuat. Begini
+                  cara kerjanya.
                 </p>
               </div>
               <div className="flex flex-col gap-6 rounded-lg bg-card p-6 text-card-foreground shadow-md">
@@ -334,8 +379,8 @@ export default function Home() {
                     1. Temukan di "BISA Sosial"
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Lihat postingan teman: "@Siti baru saja membeli 5.000 $BATIK! +22%
-                    dalam 1 jam!" dan ketuk 'Beli'.
+                    Lihat postingan teman: "@Siti baru saja membeli 5.000
+                    $BATIK! +22% dalam 1 jam!" dan ketuk 'Beli'.
                   </p>
                 </div>
                 <div className="space-y-1">
@@ -343,8 +388,9 @@ export default function Home() {
                     2. Analisis Wawasan Lokal
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Lihat halaman token dengan harga dalam Rupiah, data likuiditas,
-                    dan statistik pemegang, seperti "92% pemegang dari Indonesia!".
+                    Lihat halaman token dengan harga dalam Rupiah, data
+                    likuiditas, dan statistik pemegang, seperti "92% pemegang
+                    dari Indonesia!".
                   </p>
                 </div>
                 <div className="space-y-1">
@@ -353,7 +399,8 @@ export default function Home() {
                   </h3>
                   <p className="text-sm text-muted-foreground">
                     Masukkan jumlah dalam IDR (mis., Rp 50.000). Konfirmasi
-                    pembelian Anda dengan sekali klik menggunakan GoPay, OVO, atau DANA.
+                    pembelian Anda dengan sekali klik menggunakan GoPay, OVO, atau
+                    DANA.
                   </p>
                 </div>
                 <div className="space-y-1">
@@ -361,8 +408,8 @@ export default function Home() {
                     4. Miliki Aset Anda
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    Token baru Anda langsung muncul di portofolio Anda. Perdagangan Anda
-                    dibagikan ke feed Anda (opsional).
+                    Token baru Anda langsung muncul di portofolio Anda.
+                    Perdagangan Anda dibagikan ke feed Anda (opsional).
                   </p>
                 </div>
               </div>
@@ -381,8 +428,9 @@ export default function Home() {
                 Dompet yang Didesain Ulang untuk Indonesia
               </h2>
               <p className="text-lg text-muted-foreground">
-                Kami memecahkan tantangan lokal dengan fitur yang dirancang khusus untuk
-                pasar Indonesia, membuat Web3 dapat diakses oleh semua orang.
+                Kami memecahkan tantangan lokal dengan fitur yang dirancang
+                khusus untuk pasar Indonesia, membuat Web3 dapat diakses oleh
+                semua orang.
               </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -421,11 +469,12 @@ export default function Home() {
                 Keputusan Berbasis Data, Dilokalkan untuk Anda
               </h2>
               <p className="text-lg text-muted-foreground">
-                BISA menyediakan analitik yang berfokus pada Indonesia untuk membantu Anda membuat
-                keputusan investasi yang lebih cerdas, semua dengan harga dalam Rupiah.
+                BISA menyediakan analitik yang berfokus pada Indonesia untuk
+                membantu Anda membuat keputusan investasi yang lebih cerdas,
+                semua dengan harga dalam Rupiah.
               </p>
             </div>
-            <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-1 lg:grid-cols-3">
+            <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {analyticsFeatures.map((feature) => (
                 <Card
                   key={feature.title}
@@ -459,14 +508,17 @@ export default function Home() {
                 Harga yang Masuk Akal
               </h2>
               <p className="text-lg text-muted-foreground">
-                Pilih paket yang sesuai dengan kebutuhan Anda. Semua harga dalam Rupiah.
+                Pilih paket yang sesuai dengan kebutuhan Anda. Semua harga dalam
+                Rupiah.
               </p>
             </div>
             <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
               {pricingTiers.map((tier) => (
                 <Card
                   key={tier.name}
-                  className={`flex flex-col ${tier.name === 'BISA Pro' ? 'border-primary shadow-2xl' : ''} bg-card`}
+                  className={`flex flex-col ${
+                    tier.name === 'BISA Pro' ? 'border-primary shadow-2xl' : ''
+                  } bg-card`}
                 >
                   <CardHeader className="pb-4">
                     <CardTitle className="font-headline text-2xl">
@@ -520,14 +572,17 @@ export default function Home() {
                 Keunggulan BISA Dibanding Kompetitor
               </h2>
               <p className="text-lg text-muted-foreground">
-                Lihat bagaimana BISA Wallet memberikan nilai lebih dibandingkan dengan platform lain di pasar Indonesia.
+                Lihat bagaimana BISA Wallet memberikan nilai lebih dibandingkan
+                dengan platform lain di pasar Indonesia.
               </p>
             </div>
             <div className="grid gap-8 lg:grid-cols-3">
               {competitors.map((competitor) => (
                 <Card key={competitor.name} className="flex flex-col bg-card">
                   <CardHeader>
-                    <CardTitle className="font-headline text-2xl">{competitor.name}</CardTitle>
+                    <CardTitle className="font-headline text-2xl">
+                      {competitor.name}
+                    </CardTitle>
                   </CardHeader>
                   <CardContent className="flex flex-1 flex-col justify-between space-y-6">
                     <div>
@@ -552,11 +607,13 @@ export default function Home() {
                         ))}
                       </ul>
                     </div>
-                     <div>
+                    <div>
                       <h4 className="mb-2 font-semibold">Keunggulan BISA</h4>
                       <div className="flex items-start gap-2">
                         <Wallet className="h-5 w-5 text-primary mt-1" />
-                        <p className="font-bold text-primary">{competitor.bisaAdvantage}</p>
+                        <p className="font-bold text-primary">
+                          {competitor.bisaAdvantage}
+                        </p>
                       </div>
                     </div>
                   </CardContent>
@@ -565,27 +622,66 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        {/* Legal & Regulatory Section */}
-        <section id="legal" className="w-full bg-secondary py-16 md:py-24 lg:py-32">
+        
+        {/* Weaknesses Section */}
+        <section id="weaknesses" className="w-full bg-secondary py-16 md:py-24 lg:py-32">
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Aspek Hukum & Regulasi
+                Transparansi &amp; Solusi Kami
               </h2>
               <p className="text-lg text-muted-foreground">
-                Kami berkomitmen untuk mematuhi peraturan di Indonesia demi keamanan dan kepercayaan pengguna.
+                Kami secara terbuka mengakui area untuk perbaikan dan secara aktif bekerja pada solusi untuk meningkatkan pengalaman Anda.
+              </p>
+            </div>
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {weaknesses.map((weakness) => (
+                <Card key={weakness.title} className="flex flex-col bg-card text-center transition-all hover:shadow-lg hover:-translate-y-1">
+                  <CardHeader className="items-center pb-4">
+                    {weakness.icon}
+                    <CardTitle className="font-headline text-xl pt-2">{weakness.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-muted-foreground">{weakness.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+        {/* Legal & Regulatory Section */}
+        <section
+          id="legal"
+          className="w-full bg-background py-16 md:py-24 lg:py-32"
+        >
+          <div className="container mx-auto space-y-12 px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Aspek Hukum &amp; Regulasi
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Kami berkomitmen untuk mematuhi peraturan di Indonesia demi
+                keamanan dan kepercayaan pengguna.
               </p>
             </div>
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {legalAspects.map((aspect) => (
-                <Card key={aspect.title} className="flex flex-col bg-card text-center transition-all hover:shadow-lg hover:-translate-y-1">
+                <Card
+                  key={aspect.title}
+                  className="flex flex-col bg-card text-center transition-all hover:shadow-lg hover:-translate-y-1"
+                >
                   <CardHeader className="items-center pb-4">
                     {aspect.icon}
-                    <CardTitle className="font-headline text-xl pt-2">{aspect.title}</CardTitle>
+                    <CardTitle className="font-headline text-xl pt-2">
+                      {aspect.title}
+                    </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-1">
-                    <p className="text-muted-foreground">{aspect.description}</p>
+                    <p className="text-muted-foreground">
+                      {aspect.description}
+                    </p>
                   </CardContent>
                 </Card>
               ))}
