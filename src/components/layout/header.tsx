@@ -2,19 +2,23 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, BotMessageSquare } from 'lucide-react';
+import { Menu, X, Wallet } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '#home', label: 'BISA' },
   { href: '#problem', label: 'Problem' },
   { href: '#solution', label: 'Solution' },
   { href: '#market', label: 'Market' },
+  { href: '#workflow', label: 'Workflow' },
   { href: '#users', label: 'Users' },
-  { href: '#business-model', label: 'Business Model' },
+  { href: '#analytics', label: 'Analytics' },
+  { href: '#pricing', label: 'Pricing' },
   { href: '#competitors', label: 'Competition' },
+  { href: '#weaknesses', label: 'Risks' },
+  { href: '#legal', label: 'Legal' },
+  { href: '#partners', label: 'Partners' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -41,7 +45,7 @@ export default function Header() {
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="#home" className="flex items-center gap-2">
-          <BotMessageSquare className="h-8 w-8 text-primary" />
+          <Wallet className="h-8 w-8 text-primary" />
           <span className="font-headline text-2xl font-bold">BISA Wallet</span>
         </Link>
         <nav className="hidden items-center gap-6 md:flex">
@@ -63,11 +67,11 @@ export default function Header() {
                 <span className="sr-only">Open Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[280px]">
+            <SheetContent side="right" className="w-[280px] bg-background">
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between border-b pb-4">
                   <Link href="#home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
-                    <BotMessageSquare className="h-7 w-7 text-primary" />
+                    <Wallet className="h-7 w-7 text-primary" />
                     <span className="font-headline text-xl font-bold">
                       BISA Wallet
                     </span>
