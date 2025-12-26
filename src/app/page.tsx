@@ -5,6 +5,10 @@ import {
   ShieldCheck,
   Wallet,
   ArrowRightLeft,
+  ShoppingBag,
+  HeartHandshake,
+  User,
+  Palette,
 } from 'lucide-react';
 
 import Header from '@/components/layout/header';
@@ -13,42 +17,68 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function Home() {
+  const targetUsers = [
+    {
+      icon: <User className="h-8 w-8 text-primary" />,
+      title: 'Youth (18-35 y/o)',
+      description:
+        'Social-media natives and enthusiasts of memecoins & NFTs looking for the next trend.',
+    },
+    {
+      icon: <ShoppingBag className="h-8 w-8 text-primary" />,
+      title: 'Micro-Entrepreneurs',
+      description:
+        'Sellers on platforms like Tokopedia or Shopee wanting to accept crypto payments for their goods.',
+    },
+    {
+      icon: <HeartHandshake className="h-8 w-8 text-primary" />,
+      title: 'Remittance Recipients',
+      description: 'Families receiving cryptocurrency from overseas workers (TKI/TKW).',
+    },
+    {
+      icon: <Palette className="h-8 w-8 text-primary" />,
+      title: 'Local Artists & Creators',
+      description:
+        'NFT creators promoting Indonesian culture through digital art like Batik or Wayang.',
+    },
+  ];
+
   const services = [
     {
       icon: <Wallet className="h-8 w-8 text-primary" />,
-      title: 'Unified Portfolio Dashboard',
+      title: 'Unified Portfolio in Rupiah',
       description:
-        'Automatically sync assets from multiple wallets and view your entire portfolio valued in Indonesian Rupiah (IDR).',
+        'Sync assets from Ethereum, BNB Chain, Polygon, and Indodax Chain. See your total portfolio value in Indonesian Rupiah (IDR).',
     },
     {
       icon: <ArrowRightLeft className="h-8 w-8 text-primary" />,
-      title: 'Seamless Social Trading',
+      title: 'BISA Sosial Feed',
       description:
-        'Follow friends and influencers, see their trades in real-time, and buy trending local tokens or NFTs with a single click.',
+        'Discover trending local tokens and NFTs. Follow friends and influencers to see their trades and insights in real-time.',
     },
     {
       icon: <ShieldCheck className="h-8 w-8 text-primary" />,
       title: 'Fortified Security',
       description:
-        'Your security is our priority. Benefit from biometric login and on-device private key storage, ensuring your assets are always safe.',
+        'Login with biometrics (fingerprint/Face ID). Your private keys are stored securely on your device and never leave it.',
     },
     {
       icon: <Users className="h-8 w-8 text-primary" />,
-      title: 'Built for Indonesian Users',
+      title: 'Built for Indonesia',
       description:
-        'From a Bahasa Indonesia-first interface to KYC Lite with NIK & selfie, we are tailored for the Indonesian market.',
+        'A complete Bahasa Indonesia interface, KYC Lite with NIK & selfie, and direct integration with GoPay, OVO, and DANA.',
     },
     {
       icon: <LineChart className="h-8 w-8 text-primary" />,
       title: 'Localized Market Analytics',
       description:
-        'Access real-time token prices in IDR, track our "Indo Buzz Index" for social trends, and get sentiment analysis in Bahasa Indonesia.',
+        'Track the "Indo Buzz Index" for social trends and get sentiment analysis in Bahasa Indonesia to make informed decisions.',
     },
     {
       icon: <BookUser className="h-8 w-8 text-primary" />,
-      title: 'Simplified Regulation',
+      title: 'Simplified Regulation & Tax',
       description:
-        'Generate OJK-compliant tax reports with one click and use our optional "Halal Mode" to filter tokens for Sharia compliance.',
+        'Generate OJK-compliant tax reports with one click. Use the optional "Halal Mode" to filter for Sharia-compliant tokens.',
     },
   ];
 
@@ -66,9 +96,10 @@ export default function Home() {
               Semua Bisa <span className="text-primary">Web3</span>
             </h1>
             <p className="mx-auto max-w-[700px] text-lg text-muted-foreground md:text-xl">
-              BISA Wallet is the all-in-one Web3 platform for Indonesia.
-              Discover, trade, and own digital assets with a simple, secure, and
-              social-first experience, all in Bahasa Indonesia.
+              BISA Wallet is a mobile-first Web3 wallet built for Indonesia. We
+              solve local barriers like language complexity, payment
+              integration, and regulatory uncertainty to make crypto accessible
+              to everyone.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Button size="lg" asChild>
@@ -77,6 +108,43 @@ export default function Home() {
               <Button size="lg" variant="secondary" asChild>
                 <a href="#about">How It Works</a>
               </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Target Users Section */}
+        <section
+          id="users"
+          className="w-full bg-background py-16 md:py-24 lg:py-32"
+        >
+          <div className="container mx-auto space-y-12 px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Built for Every Indonesian
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                From young crypto enthusiasts to local business owners, BISA
+                Wallet empowers all Indonesians to participate in the digital
+                economy.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              {targetUsers.map((user) => (
+                <Card
+                  key={user.title}
+                  className="flex flex-col items-center text-center transition-all hover:shadow-lg hover:-translate-y-1"
+                >
+                  <CardHeader className="items-center pb-4">
+                    {user.icon}
+                    <CardTitle className="font-headline text-xl pt-2">
+                      {user.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-muted-foreground">{user.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>
@@ -95,7 +163,7 @@ export default function Home() {
                 <p className="text-lg text-muted-foreground">
                   See what your friends are trading and act on it instantly.
                   BISA Wallet integrates social discovery with powerful,
-                  one-click trading.
+                  one-click trading. Here’s how easy it is.
                 </p>
               </div>
               <div className="flex flex-col gap-6 rounded-lg bg-card p-6 text-card-foreground shadow-md">
@@ -104,8 +172,8 @@ export default function Home() {
                     1. Discover on "BISA Sosial"
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    See a post from your friend: "@Siti just bought 5,000
-                    $BATIK! +22% in 1 hour!" and tap 'Buy'.
+                    See a friend's post: "@Siti just bought 5,000 $BATIK! +22%
+                    in 1 hour!" and tap 'Buy'.
                   </p>
                 </div>
                 <div className="space-y-1">
@@ -113,8 +181,9 @@ export default function Home() {
                     2. Analyze Local Insights
                   </h3>
                   <p className="text-sm text-muted-foreground">
-                    View the token page with price in Rupiah, liquidity data from
-                    local exchanges, and holder statistics.
+                    View the token page with price in Rupiah, liquidity data,
+                    and holder statistics, like "92% of holders are from
+                    Indonesia!".
                   </p>
                 </div>
                 <div className="space-y-1">
