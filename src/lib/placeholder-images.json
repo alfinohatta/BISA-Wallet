@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "secure-vault",
+      "description": "A futuristic and secure digital vault.",
+      "imageUrl": "https://images.unsplash.com/photo-1617463823577-64e7546350a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzZWN1cmUlMjB2YXVsdHxlbnwwfHx8fDE3NjY3MzU3MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "secure vault"
+    },
+    {
+      "id": "digital-art",
+      "description": "Abstract digital art representing NFT trading.",
+      "imageUrl": "https://images.unsplash.com/photo-1656686628168-e534ae2c51d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZGlnaXRhbCUyMGFydHxlbnwwfHx8fDE3NjY3MzM4NDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "digital art"
+    },
+    {
+      "id": "connected-network",
+      "description": "A visual representation of a connected global network.",
+      "imageUrl": "https://images.unsplash.com/photo-1619466969423-65f7b8cd71cd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y29ubmVjdGVkJTIwbmV0d29ya3xlbnwwfHx8fDE3NjY3MzU3MTV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "connected network"
+    }
+  ]
 }
