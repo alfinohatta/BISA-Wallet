@@ -9,57 +9,58 @@ html {
 
 @layer base {
   :root {
-    --background: 180 100% 94.1%;
-    --foreground: 180 25% 25%;
-    --card: 180 60% 90%;
-    --card-foreground: 180 25% 25%;
-    --popover: 180 60% 90%;
-    --popover-foreground: 180 25% 25%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 180 100% 10%;
-    --secondary: 180 60% 85%;
-    --secondary-foreground: 180 100% 10%;
-    --muted: 180 60% 85%;
-    --muted-foreground: 180 25% 45%;
-    --accent: 150 100% 50%;
-    --accent-foreground: 150 100% 10%;
+    --background: 210 40% 98%; /* Light Cool Gray */
+    --foreground: 222 47% 11%; /* Dark Blue */
+    --card: 210 40% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 210 40% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 340 95% 60%; /* Vibrant Pink */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 25% 45%;
+    --accent: 260 95% 65%; /* Vibrant Purple */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 180 30% 80%;
-    --input: 180 30% 85%;
-    --ring: 180 100% 50%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    --border: 214 32% 91.4%;
+    --input: 214 32% 91.4%;
+    --ring: 340 95% 60%;
+    --chart-1: 340 95% 60%; /* primary */
+    --chart-2: 260 95% 65%; /* accent */
+    --chart-3: 25 95% 53%; /* Orange */
+    --chart-4: 190 95% 50%; /* Cyan */
+    --chart-5: 120 80% 40%; /* Green */
     --radius: 0.5rem;
   }
+
   .dark {
-    --background: 180 25% 10%;
-    --foreground: 180 100% 94.1%;
-    --card: 180 25% 12%;
-    --card-foreground: 180 100% 94.1%;
-    --popover: 180 25% 12%;
-    --popover-foreground: 180 100% 94.1%;
-    --primary: 180 100% 50%;
-    --primary-foreground: 180 100% 10%;
-    --secondary: 180 25% 15%;
-    --secondary-foreground: 180 100% 94.1%;
-    --muted: 180 25% 15%;
-    --muted-foreground: 180 100% 80%;
-    --accent: 150 100% 50%;
-    --accent-foreground: 150 100% 10%;
+    --background: 222 47% 11%; /* Dark Blue */
+    --foreground: 210 40% 98%;
+    --card: 222 47% 13%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 340 95% 60%; /* Vibrant Pink */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 47% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 47% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 260 95% 65%; /* Vibrant Purple */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 180 25% 20%;
-    --input: 180 25% 15%;
-    --ring: 180 100% 50%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --border: 217 32% 22%;
+    --input: 217 32% 22%;
+    --ring: 340 95% 60%;
+    --chart-1: 340 95% 60%; /* primary */
+    --chart-2: 260 95% 65%; /* accent */
+    --chart-3: 25 95% 53%; /* Orange */
+    --chart-4: 190 95% 50%; /* Cyan */
+    --chart-5: 120 80% 40%; /* Green */
   }
 }
 
@@ -69,5 +70,71 @@ html {
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .section-gradient {
+    @apply bg-gradient-to-br from-background via-secondary to-background;
+  }
+  
+  .card-3d {
+    @apply transform-gpu rounded-2xl border bg-card/50 backdrop-blur-xl transition-all duration-300;
+    box-shadow: 
+      0 1px 3px 0 hsl(var(--foreground) / 0.05),
+      0 10px 20px -5px hsl(var(--primary) / 0.1),
+      0 20px 40px -10px hsl(var(--accent) / 0.1),
+      inset 0 0 0 1px hsl(var(--card) / 0.8),
+      inset 0 2px 1px 0 hsl(0 0% 100% / 0.1);
+  }
+  
+  .card-3d:hover {
+    @apply -translate-y-2;
+    box-shadow: 
+      0 1px 3px 0 hsl(var(--foreground) / 0.05),
+      0 15px 25px -5px hsl(var(--primary) / 0.2),
+      0 25px 50px -12px hsl(var(--accent) / 0.2),
+      inset 0 0 0 1px hsl(var(--card) / 0.9),
+      inset 0 2px 1px 0 hsl(0 0% 100% / 0.2);
+  }
+  
+  .icon-glow {
+    @apply relative;
+  }
+  .icon-glow::before {
+    content: '';
+    @apply absolute -inset-2 rounded-full bg-primary/20 blur-xl transition-all duration-500;
+  }
+   .icon-glow:hover::before {
+    @apply bg-primary/30 blur-2xl;
+  }
+
+  .text-glow {
+      text-shadow: 0 0 8px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.2);
+  }
+
+  .grainy {
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)"/></svg>');
+    opacity: 0.025;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .radial-glow-top {
+    @apply absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] rounded-full;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.1) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
+  }
+    .radial-glow-bottom {
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-[150%] h-[150%] rounded-full;
+    background: radial-gradient(circle, hsl(var(--accent) / 0.1) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: -1;
   }
 }

@@ -36,6 +36,11 @@ import {
   Briefcase,
   Users2,
   HandCoins,
+  FileCode2,
+  BookOpenCheck,
+  GanttChartSquare,
+  Globe,
+  FileWarning,
 } from 'lucide-react';
 
 import Header from '@/components/layout/header';
@@ -49,6 +54,8 @@ import {
   CardDescription,
   CardFooter,
 } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '@/components/ui/separator';
 
 export default function Home() {
   const problemPoints = [
@@ -161,40 +168,40 @@ export default function Home() {
     },
   ];
 
-  const revenueStreams = [
+ const revenueStreams = [
     {
       icon: <HandCoins className="h-8 w-8 text-primary" />,
       title: 'Fiat On-Ramp Markup',
-      description:
-        'A competitive 3.5-5% fee on IDR deposits via e-wallets (GoPay, OVO, DANA), significantly lower than global standards.',
+      description: 'A competitive 3.5-5% fee on IDR deposits via e-wallets, significantly lower than global standards.',
+      details: ['GoPay', 'OVO', 'DANA'],
     },
     {
       icon: <ArrowRightLeft className="h-8 w-8 text-primary" />,
       title: 'Swap Fee',
-      description:
-        'A nominal 0.5-1% fee on all token swaps, paid in the transacted cryptocurrency.',
+      description: 'A nominal 0.5-1% fee on all token swaps, paid in the transacted cryptocurrency.',
+      details: ['Lowest-fee DEX routing', 'BNB Chain priority'],
     },
     {
       icon: <Layers className="h-8 w-8 text-primary" />,
       title: 'NFT Marketplace Fee',
-      description:
-        'A 1.5% commission on NFT sales, providing a liquid market for local creators and collectors.',
+      description: 'A 1.5% commission on NFT sales, providing a liquid market for local creators and collectors.',
+      details: ['Indonesian collections', '1-click purchase'],
     },
     {
       icon: <Users2 className="h-8 w-8 text-primary" />,
       title: 'BISA Pro Subscription',
-      description:
-        'Monthly/annual subscription for premium features like advanced analytics, zero swap fees, and OJK tax reporting.',
+      description: 'Monthly/annual subscription for premium features like advanced analytics and zero swap fees.',
+       details: ['OJK tax reports', 'Unlimited alerts'],
     },
     {
       icon: <Briefcase className="h-8 w-8 text-primary" />,
       title: 'Sponsored Listings',
-      description:
-        'Promotional opportunities for local token projects and NFT collections on the "Trending" feed, clearly labeled as "Didukung BISA".',
+      description: 'Promotional opportunities for local token projects and NFT collections on the "Trending" feed.',
+      details: ['Labelled "Didukung BISA"'],
     },
   ];
 
-  const competitors = [
+ const competitors = [
     {
       name: 'Tokocrypto',
       advantages: ['Regulated by Bappebti', 'Direct IDR Support'],
@@ -217,48 +224,198 @@ export default function Home() {
       bisaAdvantage: 'Wallet + exchange + NFTs in one single app!',
     },
   ];
+  
+  const weaknesses = [
+    {
+      icon: <Network className="h-8 w-8 text-amber-500" />,
+      title: 'Internet Connectivity',
+      description: '30% of users in Indonesia face unstable internet. We need robust offline capabilities.',
+      solution: 'Offline mode for portfolio viewing and transaction queuing, syncing automatically when online.',
+    },
+    {
+      icon: <Clock className="h-8 w-8 text-amber-500" />,
+      title: 'Slow KYC Process',
+      description: 'NIK verification can take up to 48 hours, creating a frustrating onboarding experience.',
+      solution: 'Implementing e-KTP integration for instant verification, reducing friction for new users.',
+    },
+    {
+      icon: <Link className="h-8 w-8 text-amber-500" />,
+      title: 'Limited Chain Support',
+      description: 'Currently supporting only major chains, users are requesting local alternatives like Indodax Chain.',
+      solution: 'Actively developing Indodax Chain integration to cater to local user preferences.',
+    },
+    {
+      icon: <ListFilter className="h-8 w-8 text-amber-500" />,
+      title: 'Social Feed Spam',
+      description: 'The social feed is susceptible to spam from memecoin promotions, reducing its value.',
+      solution: 'Introducing a "Friends Only" filter and deploying AI-powered spam detection models.',
+    },
+    {
+      icon: <BookLock className="h-8 w-8 text-amber-500" />,
+      title: 'Demand for Halal Mode',
+      description: 'A significant portion of Muslim users are requesting a feature to filter for Sharia-compliant tokens.',
+      solution: 'Developing a "Halal Mode" with a certified board to verify and label compliant assets.',
+    },
+     {
+      icon: <Laptop className="h-8 w-8 text-amber-500" />,
+      title: 'No Desktop Version',
+      description: 'Professional and power users require a desktop version for advanced trading and analysis.',
+      solution: 'A web-based app is on the roadmap for Q4 2025 to serve our more advanced user segment.',
+    },
+  ];
+
+  const legalAndRegulatory = [
+    {
+      icon: <FileCode2 className="h-8 w-8 text-primary" />,
+      title: 'PDP 27/2022 Compliance',
+      description: "Indonesia's Personal Data Protection law requires explicit user consent for data collection (NIK, social posts).",
+      solution: 'Implemented explicit opt-ins and a "Delete My Data" feature. On-chain data is immutable and disclosed as such.',
+    },
+    {
+      icon: <GanttChartSquare className="h-8 w-8 text-primary" />,
+      title: 'Kominfo Registration',
+      description: 'All digital applications must be registered with the Ministry of Communication and Information Technology (Kominfo).',
+      solution: 'BISA Wallet is fully registered and compliant with Kominfo regulations.',
+    },
+    {
+      icon: <BadgeCheck className="h-8 w-8 text-primary" />,
+      title: 'Bappebti License',
+      description: 'Operating as a crypto asset service provider requires a license from Bappebti. We only list Bappebti-approved tokens.',
+      solution: 'Our application for a Crypto Asset Service Provider (CASP) license is in process.',
+    },
+    {
+      icon: <FileText className="h-8 w-8 text-primary" />,
+      title: 'OJK Tax Reporting',
+      description: 'Users need to report their crypto gains to the Financial Services Authority (OJK).',
+      solution: 'BISA Pro automatically generates OJK-compliant tax reports (Form 1770) for simplified filing.',
+    },
+    {
+      icon: <BookOpenCheck className="h-8 w-8 text-primary" />,
+      title: 'Sharia Compliance',
+      description: 'To serve the Muslim market, a "Halal Mode" is necessary to filter out non-compliant assets.',
+      solution: 'An optional Halal Mode is in development, with assets verified by our internal Sharia advisory board.',
+    },
+    {
+      icon: <Globe className="h-8 w-8 text-primary" />,
+      title: 'Data Residency',
+      description: 'Indonesian law mandates that all user data must be stored locally.',
+      solution: 'All user data is stored on AWS Jakarta Region servers to ensure full compliance.',
+    },
+  ];
+
+ const analyticsFeatures = [
+    {
+      icon: <TrendingUp className="h-8 w-8 text-primary" />,
+      title: 'Local Token Performance',
+      description: 'Track price charts (1h to 1yr) in Rupiah. The "Indo Buzz Index" measures social volume and on-chain activity to gauge local token popularity.',
+    },
+    {
+      icon: <BarChart className="h-8 w-8 text-primary" />,
+      title: 'Social Sentiment Analysis',
+      description: 'Proprietary AI analyzes Bahasa Indonesia sentiment from social media posts, providing a simple "Positive," "Neutral," or "Negative" rating for local tokens.',
+    },
+    {
+      icon: <LineChart className="h-8 w-8 text-primary" />,
+      title: 'Rupiah-Based Portfolio Analytics',
+      description: 'View your total assets and ROI in IDR for a clear, localized financial overview. Export OJK-compliant CSVs for easy tax reporting.',
+    },
+    {
+      icon: <Layers className="h-8 w-8 text-primary" />,
+      title: 'NFT Analytics for Indonesian Collections',
+      description: 'Get the floor price in IDR and access rarity rankings for curated local NFT collections like Digital Batik, helping you make informed collecting decisions.',
+    },
+  ];
+
+  const pricingTiers = [
+    {
+      title: 'Gratis',
+      price: 'Rp 0',
+      description: 'For the everyday user starting their Web3 journey.',
+      features: [
+        'Basic portfolio dashboard',
+        'Standard swap & NFT trading',
+        'Social feed & notifications',
+        '5 custom price alerts',
+      ],
+      isFeatured: false,
+    },
+    {
+      title: 'BISA Pro',
+      price: 'Rp 99.000',
+      period: '/bulan',
+      description: 'For the serious investor and power user.',
+      features: [
+        'Advanced ROI & tax reports (OJK)',
+        'Unlimited price alerts',
+        'Real-time NFT floor price tracking (IDR)',
+        'Zero swap fees',
+        '24/7 priority support (Bahasa Indonesia)',
+        'Early access to new features',
+      ],
+      isFeatured: true,
+    },
+    {
+      title: 'Usaha',
+      price: 'Rp 1.5Jt',
+      period: '/bulan',
+      description: 'For businesses (UMKM) integrating crypto payments.',
+      features: [
+        'All Pro features',
+        'Crypto payment gateway for online stores',
+        'Sales analytics dashboard',
+        'Dedicated account manager',
+      ],
+      isFeatured: false,
+    },
+  ];
+
 
   return (
-    <>
+    <div className="relative min-h-screen w-full overflow-x-hidden">
+        <div className="grainy"></div>
       <Header />
       <main className="flex-1">
         {/* Hero / Cover Slide */}
         <section
           id="home"
-          className="container mx-auto flex flex-col items-center justify-center space-y-8 px-4 py-24 text-center md:py-32"
+          className="relative flex min-h-[calc(100vh-5rem)] w-full items-center justify-center overflow-hidden"
         >
-          <div className="relative">
-             <BotMessageSquare className="h-20 w-20 text-primary" />
-             <div className="absolute -inset-2 -z-10 rounded-full bg-primary/20 blur-2xl"></div>
-          </div>
+          <div className="radial-glow-top"></div>
+          <div className="container z-10 mx-auto flex flex-col items-center justify-center space-y-8 px-4 text-center">
+            <div className="icon-glow">
+              <BotMessageSquare className="h-20 w-20 text-primary" />
+            </div>
 
-          <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
-            BISA Wallet
-          </h1>
-          <p className="font-headline mx-auto max-w-2xl text-2xl text-muted-foreground md:text-3xl">
-            The Web3 Wallet Re-Engineered for Indonesia.
-            <br />
-            <span className="text-primary">
-              "Aksesibel, Memberdayakan, Semua Bisa Web3"
-            </span>
-          </p>
-          <p className="max-w-3xl text-lg text-foreground/80">
-            BISA Wallet is a mobile-first Web3 wallet & trading platform built
-            exclusively for Indonesian users. It merges portfolio management,
-            token/NFT trading, and social engagement into one intuitive,
-            Bahasa-Indonesia-first app.
-          </p>
+            <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
+              BISA Wallet
+            </h1>
+            <p className="font-headline mx-auto max-w-3xl text-2xl text-muted-foreground md:text-3xl">
+              The Web3 Wallet Re-Engineered for Indonesia.
+              <br />
+              <span className="text-glow text-primary">
+                "Aksesibel, Memberdayakan, Semua Bisa Web3"
+              </span>
+            </p>
+            <p className="max-w-3xl text-lg text-foreground/80">
+              BISA Wallet is a mobile-first Web3 wallet & trading platform built
+              exclusively for Indonesian users. It merges portfolio management,
+              token/NFT trading, and social engagement into one intuitive,
+              Bahasa-Indonesia-first app.
+            </p>
+          </div>
+           <div className="radial-glow-bottom"></div>
         </section>
 
         {/* The Problem */}
         <section
           id="problem"
-          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
+          className="section-gradient relative w-full overflow-hidden py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">The Problem</Badge>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                The Problem: Web3 is Leaving Indonesia Behind
+                Web3 is Leaving Indonesia Behind
               </h2>
               <p className="text-lg text-muted-foreground">
                 Despite a massive, digitally-native population, crypto adoption
@@ -270,10 +427,10 @@ export default function Home() {
               {problemPoints.map((point) => (
                 <Card
                   key={point.title}
-                  className="flex flex-col items-center text-center bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2"
+                  className="card-3d flex flex-col items-center text-center"
                 >
                   <CardHeader className="items-center pb-4">
-                    <div className="p-3 bg-primary/10 rounded-full">
+                    <div className="icon-glow p-3 bg-primary/10 rounded-full">
                         {point.icon}
                     </div>
                     <CardTitle className="font-headline text-xl pt-4">
@@ -294,12 +451,14 @@ export default function Home() {
         {/* The Solution */}
         <section
           id="solution"
-          className="w-full bg-background py-16 md:py-24 lg:py-32"
+          className="relative w-full overflow-hidden bg-background py-16 md:py-24 lg:py-32"
         >
-          <div className="container mx-auto space-y-16 px-4">
+           <div className="radial-glow-top"></div>
+          <div className="container z-10 mx-auto space-y-16 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
+             <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">Our Solution</Badge>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Our Solution: The Hyper-Local Super App for Web3
+                The Hyper-Local Super App for Web3
               </h2>
               <p className="text-lg text-muted-foreground">
                 BISA Wallet is not just another wallet. It's a comprehensive
@@ -310,7 +469,7 @@ export default function Home() {
             <div className="mx-auto grid max-w-5xl items-start gap-12 sm:grid-cols-2 md:grid-cols-4">
               {solutionPoints.map((point) => (
                 <div key={point.title} className="group flex flex-col items-center gap-4 text-center">
-                  <div className="p-3 bg-primary/10 rounded-full ring-4 ring-primary/5 group-hover:ring-primary/20 transition-all duration-300">
+                  <div className="icon-glow p-3 bg-primary/10 rounded-full ring-4 ring-primary/5 group-hover:ring-primary/20 transition-all duration-300">
                     {point.icon}
                   </div>
                   <div className="space-y-1">
@@ -326,12 +485,13 @@ export default function Home() {
         {/* Market Opportunity */}
         <section
           id="market"
-          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
+          className="section-gradient relative w-full overflow-hidden py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">The Market</Badge>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                The Market: A Sleeping Giant Awakens
+                A Sleeping Giant Awakens
               </h2>
               <p className="text-lg text-muted-foreground">
                 Indonesia is one of the world's most promising, yet
@@ -343,9 +503,9 @@ export default function Home() {
               {marketStats.map((stat) => (
                 <Card
                   key={stat.label}
-                  className="flex flex-col items-center justify-center p-6 text-center bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2 hover:border-primary/30"
+                  className="card-3d flex flex-col items-center justify-center p-6 text-center"
                 >
-                  <div className="text-5xl font-bold text-primary">
+                  <div className="text-5xl font-bold text-primary text-glow">
                     {stat.value}
                   </div>
                   <div className="mt-2 text-xl font-semibold">
@@ -359,16 +519,79 @@ export default function Home() {
             </div>
           </div>
         </section>
+        
+        {/* Workflow Section */}
+        <section
+          id="workflow"
+          className="relative w-full bg-background py-16 md:py-24 lg:py-32 overflow-hidden"
+        >
+          <div className="radial-glow-top"></div>
+           <div className="radial-glow-bottom"></div>
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">How It Works</Badge>
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                From Discovery to Ownership in Seconds
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                A seamless, Bahasa-first workflow designed for the Indonesian user. Here's a real-world scenario.
+              </p>
+            </div>
+            
+            <div className="mt-16 max-w-4xl mx-auto">
+              <Card className="card-3d p-6 sm:p-8">
+                <CardHeader className="p-0">
+                  <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <span className="flex-shrink-0 rounded-full bg-primary/10 p-2 text-primary">
+                      <ShoppingBag className="h-6 w-6" />
+                    </span>
+                    Scenario: Buying a Local Memecoin
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-0 mt-6">
+                  <ol className="relative border-l-2 border-primary/20 ml-3">                  
+                    <li className="mb-10 ml-8">            
+                      <span className="absolute -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground ring-8 ring-background">1</span>
+                      <h3 className="flex items-center mb-1 text-lg font-semibold">Buka BISA &rarr; Tab “Sosial”</h3>
+                      <p className="mb-4 text-base font-normal text-muted-foreground">User opens the app and navigates to the social feed to see what's trending in their community.</p>
+                    </li>
+                    <li className="mb-10 ml-8">
+                      <span className="absolute -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground ring-8 ring-background">2</span>
+                      <h3 className="mb-1 text-lg font-semibold">Lihat Post Teman</h3>
+                      <p className="text-muted-foreground">Sees a post: “@Siti baru beli 5.000 $BATIK! +22% dalam 1 jam! 👉 Klik ‘Beli’”</p>
+                    </li>
+                    <li className="mb-10 ml-8">
+                      <span className="absolute -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground ring-8 ring-background">3</span>
+                      <h3 className="mb-1 text-lg font-semibold">Tekan "Beli" & Analisis</h3>
+                       <p className="text-muted-foreground">One-click navigates to the token page with clear, localized data: Harga Rp 210, 8k+ holders (92% Indonesian), and Rp 500 Jt liquidity.</p>
+                    </li>
+                     <li className="mb-10 ml-8">
+                      <span className="absolute -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground ring-8 ring-background">4</span>
+                      <h3 className="mb-1 text-lg font-semibold">Masukkan Jumlah (dalam Rupiah)</h3>
+                       <p className="text-muted-foreground">User enters Rp 50.000. App auto-routes via PancakeSwap and clearly displays the Rp 7.000 gas fee.</p>
+                    </li>
+                    <li className="ml-8">
+                      <span className="absolute -left-4 flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground ring-8 ring-background">5</span>
+                      <h3 className="mb-1 text-lg font-semibold">Konfirmasi & Selesai!</h3>
+                      <p className="text-muted-foreground">Confirms with a single click using their linked DANA e-wallet. The $BATIK token appears instantly in their portfolio.</p>
+                    </li>
+                  </ol>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
 
         {/* Target Users Section */}
         <section
           id="users"
-          className="w-full bg-background py-16 md:py-24 lg:py-32"
+          className="section-gradient relative w-full overflow-hidden py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">Target Audience</Badge>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Target Audience: Built for Every Indonesian
+                Built for Every Indonesian
               </h2>
               <p className="text-lg text-muted-foreground">
                 We focus on key underserved segments with the highest potential for adoption, from young enthusiasts to local business owners.
@@ -378,18 +601,18 @@ export default function Home() {
               {targetUsers.map((user) => (
                 <Card
                   key={user.title}
-                  className="flex flex-col items-center text-center transition-all duration-300 hover:shadow-xl hover:-translate-y-2 bg-card/80 backdrop-blur-sm border-border/50 shadow-lg"
+                  className="card-3d flex flex-col items-center text-center"
                 >
                   <CardHeader className="items-center pb-4">
-                    <div className="p-3 bg-primary/10 rounded-full">
+                    <div className="icon-glow p-3 bg-primary/10 rounded-full">
                         {user.icon}
                     </div>
-                    <CardTitle className="font-headline text-xl pt-2">
+                    <CardTitle className="font-headline text-lg pt-2">
                       {user.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-1">
-                    <p className="text-muted-foreground">{user.description}</p>
+                    <p className="text-sm text-muted-foreground">{user.description}</p>
                   </CardContent>
                 </Card>
               ))}
@@ -397,46 +620,89 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Business Model */}
-        <section
-          id="business-model"
-          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
-        >
-          <div className="container mx-auto space-y-12 px-4">
+        {/* Analytics Section */}
+        <section id="analytics" className="relative w-full bg-background py-16 md:py-24 lg:py-32 overflow-hidden">
+          <div className="radial-glow-top"></div>
+          <div className="container z-10 mx-auto px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">Analytics</Badge>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                Business Model: Diversified & Localized Revenue
+                Hyper-Local, Data-Driven Insights
               </h2>
               <p className="text-lg text-muted-foreground">
-                Our monetization strategy is tailored to the Indonesian market, balancing user-friendly pricing with sustainable growth. 80% of revenue is projected from transaction fees.
+                BISA provides analytics built for the Indonesian market, turning complex data into simple, actionable insights in Rupiah.
               </p>
             </div>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {revenueStreams.slice(0,3).map((stream) => (
-                <Card
-                  key={stream.title}
-                  className="flex flex-col overflow-hidden bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2"
-                >
+            <div className="mt-16 grid max-w-6xl mx-auto gap-8 sm:grid-cols-2">
+              {analyticsFeatures.map((feature) => (
+                <Card key={feature.title} className="card-3d flex flex-col">
                   <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
-                    <div className="p-2 bg-primary/10 rounded-full">{stream.icon}</div>
+                    <div className="icon-glow p-2 bg-primary/10 rounded-full">{feature.icon}</div>
                     <CardTitle className="font-headline text-xl">
-                      {stream.title}
+                      {feature.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="flex-1">
-                    <p className="text-muted-foreground">
-                      {stream.description}
-                    </p>
+                    <p className="text-muted-foreground">{feature.description}</p>
                   </CardContent>
                 </Card>
               ))}
-               {revenueStreams.slice(3).map((stream) => (
+            </div>
+          </div>
+        </section>
+
+        {/* Business Model & Pricing */}
+        <section id="pricing" className="section-gradient relative w-full overflow-hidden py-16 md:py-24 lg:py-32">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+               <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">Business Model</Badge>
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Monetization for the Indonesian Market
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                A diversified, localized revenue model focused on transaction-based fees and premium subscriptions. 80% of revenue is projected from swaps, NFT fees, and fiat markups.
+              </p>
+            </div>
+            
+            <div className="mt-16 grid max-w-sm mx-auto gap-8 lg:max-w-none lg:grid-cols-3">
+              {pricingTiers.map((tier) => (
+                <Card key={tier.title} className={`card-3d flex flex-col ${tier.isFeatured ? 'border-primary ring-2 ring-primary/80' : ''}`}>
+                  <CardHeader className={`p-6 ${tier.isFeatured ? 'bg-primary/5' : ''}`}>
+                    <div className="flex justify-between items-baseline">
+                      <CardTitle className="font-headline text-2xl">{tier.title}</CardTitle>
+                      {tier.isFeatured && <Badge>Paling Populer</Badge>}
+                    </div>
+                    <div className="flex items-baseline gap-2">
+                        <span className="text-4xl font-bold tracking-tight">{tier.price}</span>
+                        {tier.period && <span className="text-sm font-medium text-muted-foreground">{tier.period}</span>}
+                    </div>
+                    <CardDescription className="pt-2">{tier.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex flex-1 flex-col justify-between p-6">
+                    <ul className="space-y-4">
+                      {tier.features.map((feature) => (
+                        <li key={feature} className="flex items-start gap-3">
+                          <Check className="h-5 w-5 flex-shrink-0 text-green-500 mt-1" />
+                          <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                     <Button size="lg" className={`mt-8 w-full ${!tier.isFeatured ? 'bg-primary/80 hover:bg-primary' : ''}`} >
+                       {tier.title === 'Gratis' ? 'Get Started' : 'Upgrade Now'}
+                     </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+             <Separator className="my-16 bg-border/50" />
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
+              {revenueStreams.slice(0, 3).map((stream) => (
                 <Card
                   key={stream.title}
-                  className="flex flex-col overflow-hidden bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-primary/20 hover:-translate-y-2 sm:col-span-1 lg:col-span-1"
+                  className="card-3d flex flex-col overflow-hidden"
                 >
-                   <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
-                    <div className="p-2 bg-primary/10 rounded-full">{stream.icon}</div>
+                  <CardHeader className="flex-row items-center gap-4 space-y-0 pb-4">
+                    <div className="icon-glow p-2 bg-primary/10 rounded-full">{stream.icon}</div>
                     <CardTitle className="font-headline text-xl">
                       {stream.title}
                     </CardTitle>
@@ -455,12 +721,15 @@ export default function Home() {
         {/* Competitors Section */}
         <section
           id="competitors"
-          className="w-full bg-background py-16 md:py-24 lg:py-32"
+          className="relative w-full bg-background py-16 md:py-24 lg:py-32 overflow-hidden"
         >
-          <div className="container mx-auto space-y-12 px-4">
+          <div className="radial-glow-top"></div>
+           <div className="radial-glow-bottom"></div>
+          <div className="container z-10 mx-auto space-y-12 px-4">
             <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">The Competition</Badge>
               <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
-                The Competitive Edge
+                Our Competitive Edge
               </h2>
               <p className="text-lg text-muted-foreground">
                 Existing players are either too complex, too global, or too limited. BISA Wallet is the only all-in-one, hyper-local solution.
@@ -468,7 +737,7 @@ export default function Home() {
             </div>
             <div className="grid gap-8 lg:grid-cols-3">
               {competitors.map((competitor) => (
-                <Card key={competitor.name} className="flex flex-col bg-card/80 backdrop-blur-sm border-border/50 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+                <Card key={competitor.name} className="card-3d flex flex-col">
                   <CardHeader>
                     <CardTitle className="font-headline text-2xl">
                       {competitor.name}
@@ -515,10 +784,92 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Weaknesses and Mitigations */}
+        <section
+          id="weaknesses"
+          className="section-gradient relative w-full overflow-hidden py-16 md:py-24 lg:py-32"
+        >
+          <div className="container mx-auto space-y-12 px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-amber-500/50 text-amber-500 font-semibold">Risks & Mitigations</Badge>
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Proactively Addressing Challenges
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                We are transparent about potential weaknesses and have clear strategies to mitigate them, ensuring long-term resilience and user trust.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {weaknesses.map((item) => (
+                 <Card key={item.title} className="card-3d flex flex-col items-start text-left">
+                  <CardHeader className="w-full">
+                    <div className="flex items-center gap-4">
+                       <div className="icon-glow p-2 bg-amber-500/10 rounded-full">
+                        {item.icon}
+                      </div>
+                      <CardTitle className="font-headline text-xl">{item.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-muted-foreground font-semibold">Challenge:</p>
+                    <p className="text-muted-foreground mb-4">{item.description}</p>
+                     <p className="text-foreground font-semibold">Solution:</p>
+                    <p className="text-foreground">{item.solution}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+
+        {/* Legal and Regulatory */}
+        <section
+          id="legal"
+          className="relative w-full bg-background py-16 md:py-24 lg:py-32 overflow-hidden"
+        >
+          <div className="radial-glow-top"></div>
+           <div className="radial-glow-bottom"></div>
+          <div className="container z-10 mx-auto space-y-12 px-4">
+            <div className="mx-auto max-w-3xl space-y-4 text-center">
+              <Badge variant="outline" className="text-lg py-1 px-4 rounded-full border-primary/50 text-primary font-semibold">Regulatory Compliance</Badge>
+              <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Navigating Indonesia's Legal Landscape
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Our strategy is built on a foundation of compliance, with a dedicated legal team to navigate the complexities of Indonesian regulations like PDP, Kominfo, Bappebti, and OJK.
+              </p>
+            </div>
+            <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {legalAndRegulatory.map((item) => (
+                <Card
+                  key={item.title}
+                  className="card-3d flex flex-col items-start text-left"
+                >
+                  <CardHeader>
+                    <div className="flex items-center gap-4">
+                       <div className="icon-glow p-2 bg-primary/10 rounded-full">
+                        {item.icon}
+                      </div>
+                      <CardTitle className="font-headline text-xl">{item.title}</CardTitle>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="flex-1">
+                    <p className="text-muted-foreground font-semibold">Requirement:</p>
+                    <p className="text-muted-foreground mb-4">{item.description}</p>
+                    <p className="text-foreground font-semibold">Our Solution:</p>
+                    <p className="text-foreground">{item.solution}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+        
         {/* Contact / The Ask */}
         <section
           id="contact"
-          className="w-full bg-gradient-to-b from-secondary/50 to-background py-16 md:py-24 lg:py-32"
+          className="section-gradient relative w-full overflow-hidden py-16 md:py-24 lg:py-32"
         >
           <div className="container mx-auto flex flex-col items-center justify-center gap-6 px-4 text-center">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
@@ -527,7 +878,7 @@ export default function Home() {
             <p className="max-w-2xl text-lg text-muted-foreground">
               We are seeking seed funding to scale our team, accelerate user acquisition, and solidify our position as the leading Web3 platform in Indonesia. Let's build the future together.
             </p>
-            <Button size="lg" asChild className="shadow-lg hover:shadow-primary/40 transition-shadow">
+            <Button size="lg" className="shadow-lg hover:shadow-primary/40 transition-shadow text-lg py-7 px-10">
               <a href="mailto:invest@bisawallet.com">Contact Us to Invest</a>
             </Button>
           </div>
@@ -535,6 +886,6 @@ export default function Home() {
 
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
