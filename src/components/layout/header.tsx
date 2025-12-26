@@ -8,15 +8,14 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
 const navItems = [
-  { href: '#home', label: 'Home' },
+  { href: '#home', label: 'BISA' },
+  { href: '#problem', label: 'Problem' },
+  { href: '#solution', label: 'Solution' },
+  { href: '#market', label: 'Market' },
   { href: '#users', label: 'Users' },
-  { href: '#about', label: 'About' },
-  { href: '#services', label: 'Services' },
-  { href: '#analytics', label: 'Analytics' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#competitors', label: 'Competitors' },
-  { href: '#weaknesses', label: 'Weaknesses' },
-  { href: '#legal', label: 'Legal' },
+  { href: '#business-model', label: 'Business Model' },
+  { href: '#competitors', label: 'Competition' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 export default function Header() {
@@ -56,7 +55,7 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-        <div className="md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon">
@@ -64,7 +63,7 @@ export default function Header() {
                 <span className="sr-only">Open Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right">
+            <SheetContent side="right" className="w-[280px]">
               <div className="flex h-full flex-col">
                 <div className="flex items-center justify-between border-b pb-4">
                   <Link href="#home" className="flex items-center gap-2" onClick={() => setOpen(false)}>
