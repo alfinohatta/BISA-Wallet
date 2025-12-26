@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
-import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'BISA Wallet',
@@ -31,7 +30,6 @@ export default function RootLayout({
         <div className="relative flex min-h-screen flex-col">
           {children}
         </div>
-        <Toaster />
       </body>
     </html>
   );
